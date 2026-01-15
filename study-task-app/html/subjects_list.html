@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>科目一覧</h1>
+<p><a href="{{ url_for('subjects_new') }}">+ 科目追加</a></p>
+
+<table border="1" cellpadding="6">
+  <tr><th>科目名</th><th>担当</th><th>曜日</th><th>操作</th></tr>
+  {% for s in subjects %}
+  <tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.teacher or "" }}</td>
+    <td>{{ s.day_of_week or "" }}</td>
+    <td>
+      <a href="{{ url_for('subjects_edit', sid=s.id) }}">編集</a>
+      <form action="{{ url_for('subjects_delete', sid=s.id) }}" method="post" style="display:inline">
+        <button type="submit" onclick="return confirm('削除しますか？')">削除</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

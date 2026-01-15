@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ "科目編集" if subject else "科目追加" }}</h1>
+
+<form method="post">
+  <div>
+    <label>科目名*</label>
+    <input name="name" value="{{ subject.name if subject else '' }}">
+  </div>
+  <div>
+    <label>担当</label>
+    <input name="teacher" value="{{ subject.teacher if subject else '' }}">
+  </div>
+  <div>
+    <label>曜日</label>
+    <input name="day_of_week" value="{{ subject.day_of_week if subject else '' }}">
+  </div>
+  <button type="submit">保存</button>
+</form>
+{% endblock %}

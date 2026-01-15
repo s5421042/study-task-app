@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>課題一覧</h1>
+<p><a href="{{ url_for('tasks_new') }}">+ 課題追加</a></p>
+
+<form method="get" style="margin: 12px 0;">
+  <input name="q" placeholder="キーワード" value="{{ q }}">
+  <select name="subject_id">
+    <option value="">全科目</option>
+    {% for s in subjects %}
+      <option value="{{ s.id }}" {% if subject_id|int == s.id %}selected{% endif %}>{{ s.name }}</option>
+    {% endfor %}
+  </select>
+  <label>
+    <input type="checkbox" name="undone" value="1" {% if undone == "1" %}checked{% endif %}>
+    未完了のみ
+  </label>
+  <select name="sort">
+    <option value="due" {% if sort == "due" %}selected{% endif %}>締切が近い順</option>
+    <option value="priority" {% if sort == "priority" %}selected{% endif %}>優先度順</option>
+    <option value="created" {% if sort == "created" %}selected{% endif %}>作成日時（新しい順）</option>
+  </select>
+  <button type="submit">適用</button>
+</form>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>完了</th><th>課題</th><th>科目</th><th>締切</th><th>優先度</th><th>操作</th>
+  </tr>
+  {% for t in tasks %}
+  <tr>
+    <td style="text-align:center;">
+      <form action="{{ url_for('tasks_toggle', tid=t.id) }}" method="post">
+        <button type="submit">{{ "✓" if t.done == 1 else " " }}</button>
+      </form>
+    </td>
+    <td>{{ t.title }}</td>
+    <td>{{ t.subject_name }}</td>
+    <td>{{ t.due_date or "-" }}</td>
+    <td>{{ t.priority }}</td>
+    <td>
+      <a href="{{ url_for('tasks_edit', tid=t.id) }}">編集</a>
+      <form action="{{ url_for('tasks_delete', tid=t.id) }}" method="post" style="display:inline">
+        <button type="submit" onclick="return confirm('削除しますか？')">削除</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
